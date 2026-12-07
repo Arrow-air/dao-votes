@@ -1,0 +1,19 @@
+{
+  "name": "arrow-dao-votes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A public, append-only archive of Arrow DAO vote results, copied from app.arrowair.com.",
+  "type": "module",
+  "license": "CC0-1.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "archive": "node scripts/archive.mjs",
+    "verify": "node scripts/verify.mjs"
+  },
+  "dependencies": {
+    "viem": "2.58.10"
+  }
+}

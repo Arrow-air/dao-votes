@@ -1,0 +1,88 @@
+name: Archive closed votes
+
+# Every 15 minutes: copy any newly closed or withdrawn proposal from the app's database into
+# proposals/, check every archived one against the database, and commit what changed.
+# Repository variables (Settings > Secrets and variables > Actions > Variables):
+#   SUPABASE_URL       https://supabase.arrowair.com
+#   SUPABASE_ANON_KEY  the app's public anon key (it ships in the app's bundle; not a secret)
+#   APP_URL            optional, https://app.arrowair.com
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: archive
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+
+      - run: npm ci
+
+      - name: Archive and compare
+        id: archive
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+          APP_URL: ${{ vars.APP_URL }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          node scripts/archive.mjs
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" = 2 ]; then echo "::warning::An archived record no longer matches the database. See the open issue and discrepancies/."; fi
+          exit 0
+
+      - name: Verify new records
+        id: verify
+        if: steps.archive.outputs.new != ''
+        continue-on-error: true
+        env:
+          NEW_FILES: ${{ steps.archive.outputs.new }}
+        run: node scripts/verify.mjs $NEW_FILES --chain
+
+      - name: Commit and push
+        if: always() && steps.archive.outcome == 'success'
+        env:
+          NEW_IDS: ${{ steps.archive.outputs.new }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          added=$(git diff --cached --name-only --diff-filter=A -- proposals | sed -E 's|^proposals/(.*)\.json$|\1|' | paste -sd ' ' -)
+          found=$(git diff --cached --name-only --diff-filter=A -- discrepancies | sed -E 's|^discrepancies/(.*)-[0-9]{8}T[0-9]{6}Z.*$|\1|' | sort -u | paste -sd ' ' -)
+          msg=""
+          if [ -n "$added" ]; then msg="Archive $added"; fi
+          if [ -n "$found" ]; then msg="${msg:+$msg; }$found changed in the database after it was archived"; fi
+          if [ -z "$msg" ]; then msg="Status check"; fi
+          git commit -q -m "$msg"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then exit 0; fi
+            git pull -q --rebase origin "${GITHUB_REF_NAME}"
+          done
+          exit 1
+
+      - name: Fail on errors
+        if: steps.archive.outputs.code == '1' || steps.verify.outcome == 'failure'
+        run: |
+          echo "::error::The archive run had errors, or a new record didn't verify. See the steps above."
+          exit 1

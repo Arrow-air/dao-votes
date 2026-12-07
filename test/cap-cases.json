@@ -1,0 +1,33 @@
+{
+  "about": "The one-account cap (Thomas, Dec 6 2026): no account counts for more than 1/d of the weight counted (d = 3, a third); an account above that counts as exactly 1/d. Each case gives the counted accounts' weights, d, the cap level capAt (null: nobody capped) and what each weight counts as, in the same order. e2e/governance.cjs checks src/modules/governance/cap.ts against every case (floats, within 1e-9 relative); e2e/governance-local.cjs checks public.sa_cap_level exactly. Numbers are strings so the database reads them digit for digit. wei: a difference of a wei or less, which floats can't see; the TS check compares what each weight counts as, not capAt.",
+  "cases": [
+    { "name": "nobody voted", "d": 3, "weights": [], "capAt": null, "counted": [] },
+    { "name": "one account: a third can't hold, so it counts 0", "d": 3, "weights": ["100"], "capAt": "0", "counted": ["0"] },
+    { "name": "two accounts: both count 0, so no quorum", "d": 3, "weights": ["10", "5"], "capAt": "0", "counted": ["0", "0"] },
+    { "name": "three equal accounts count in full", "d": 3, "weights": ["5", "5", "5"], "capAt": null, "counted": ["5", "5", "5"] },
+    { "name": "(10, 9, 8, 1): c = 9", "d": 3, "weights": ["10", "9", "8", "1"], "capAt": "9", "counted": ["9", "9", "8", "1"] },
+    { "name": "(10, 10, 1, 1): c = 2, two accounts capped", "d": 3, "weights": ["10", "10", "1", "1"], "capAt": "2", "counted": ["2", "2", "1", "1"] },
+    { "name": "(12M, 1.5M, 1.5M): all count 1.5M", "d": 3, "weights": ["12000000", "1500000", "1500000"], "capAt": "1500000", "counted": ["1500000", "1500000", "1500000"] },
+    { "name": "(12M, 100, 100): all count 100, so no quorum", "d": 3, "weights": ["12000000", "100", "100"], "capAt": "100", "counted": ["100", "100", "100"] },
+    { "name": "(6, 3, 3): all count 3", "d": 3, "weights": ["6", "3", "3"], "capAt": "3", "counted": ["3", "3", "3"] },
+    { "name": "the others split three ways: still 1.5M", "d": 3, "weights": ["12000000", "1000000", "1000000", "1000000"], "capAt": "1500000", "counted": ["1500000", "1000000", "1000000", "1000000"] },
+    { "name": "the others split four ways: still 1.5M", "d": 3, "weights": ["12000000", "750000", "750000", "750000", "750000"], "capAt": "1500000", "counted": ["1500000", "750000", "750000", "750000", "750000"] },
+    { "name": "the others split thirty ways: still 1.5M", "d": 3, "weights": ["12000000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000"], "capAt": "1500000", "counted": ["1500000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000", "100000"] },
+    { "name": "(10, 10, 1, 1) with the 1s split in half: still 2", "d": 3, "weights": ["10", "10", "0.5", "0.5", "0.5", "0.5"], "capAt": "2", "counted": ["2", "2", "0.5", "0.5", "0.5", "0.5"] },
+    { "name": "exactly a third: nobody capped", "d": 3, "weights": ["11", "10", "10", "2"], "capAt": null, "counted": ["11", "10", "10", "2"] },
+    { "name": "over a third: capped to exactly a third", "d": 3, "weights": ["12", "10", "10", "2"], "capAt": "11", "counted": ["11", "10", "10", "2"] },
+    { "name": "any order in", "d": 3, "weights": ["1", "8", "10", "9"], "capAt": "9", "counted": ["1", "8", "9", "9"] },
+    { "name": "an account with no ARROW changes nothing", "d": 3, "weights": ["5", "5", "5", "0"], "capAt": null, "counted": ["5", "5", "5", "0"] },
+    { "name": "two with ARROW and one without: both count 0", "d": 3, "weights": ["10", "5", "0"], "capAt": "0", "counted": ["0", "0", "0"] },
+    { "name": "the demo's P-1", "d": 3, "weights": ["1150000", "640000", "412000", "305000", "23400"], "capAt": "690200", "counted": ["690200", "640000", "412000", "305000", "23400"] },
+    { "name": "the demo's P-1 with a 25,000 sample wallet", "d": 3, "weights": ["1150000", "640000", "412000", "305000", "25000", "23400"], "capAt": "702700", "counted": ["702700", "640000", "412000", "305000", "25000", "23400"] },
+    { "name": "the demo's P-2, its payee's company sitting out", "d": 3, "weights": ["1150000", "412000", "640000", "305000"], "capAt": "678500", "counted": ["678500", "412000", "640000", "305000"] },
+    { "name": "decimals, a tie at the second account", "d": 3, "weights": ["12000000.123456789012345678", "1500000.5", "1499999.5"], "capAt": "1499999.5", "counted": ["1499999.5", "1499999.5", "1499999.5"] },
+    { "name": "half (d = 2)", "d": 2, "weights": ["10", "4", "3"], "capAt": "7", "counted": ["7", "4", "3"] },
+    { "name": "a quarter (d = 4): 7/3 rounds down at 18 decimals", "d": 4, "weights": ["10", "1", "1", "1", "1", "1", "1", "1"], "capAt": "2.333333333333333333", "counted": ["2.333333333333333333", "1", "1", "1", "1", "1", "1", "1"] },
+    { "name": "a quarter (d = 4): 2/3 rounds up at 18 decimals", "d": 4, "weights": ["10", "0.5", "0.5", "0.5", "0.5"], "capAt": "0.666666666666666667", "counted": ["0.666666666666666667", "0.5", "0.5", "0.5", "0.5"] },
+    { "name": "d = 1: nobody capped", "d": 1, "weights": ["10", "5"], "capAt": null, "counted": ["10", "5"] },
+    { "name": "one wei over a third is capped", "d": 3, "weights": ["10.000000000000000001", "10", "10"], "capAt": "10", "counted": ["10", "10", "10"], "wei": true },
+    { "name": "c rounds half up at 18 decimals", "d": 3, "weights": ["1", "0.000000000000000001", "0.000000000000000001", "0.000000000000000001"], "capAt": "0.000000000000000002", "counted": ["0.000000000000000002", "0.000000000000000001", "0.000000000000000001", "0.000000000000000001"], "wei": true }
+  ]
+}
