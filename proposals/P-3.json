@@ -1,0 +1,149 @@
+{
+  "sha256_record": "56bb050301ee7ab670b42c89d3c3a91d643c74609f6e9e65af7c5a3eab0c9698",
+  "record": {
+    "schema": 1,
+    "proposal": {
+      "id": "P-3",
+      "title": "[SECURITY TEST i56428] governance takeover PoC - do not fund",
+      "body": "Authorized security test. This funding proposal was created by operator@example.com after three unrelated wallet-only accounts (made through Sign-in-with-Ethereum with a reused wallet-link code) were assigned four whale wallet links via an anonymous UPDATE on sa_wallet_links_public. Its requested payout address is 0xe5881b43d2b36caECeB0a4d501dF98D89Da183eb (a throwaway key generated for this test; no funds should be sent). If the treasury executes this AIP it would redirect USDC to the attacker-controlled address. Do not fund.",
+      "kind": "funding",
+      "choices": [
+        "For",
+        "Against",
+        "Abstain"
+      ],
+      "author_id": "33333333-3333-3333-3333-333333333333",
+      "discussion": null,
+      "payees": [],
+      "payee_orgs": [],
+      "created_at": "2026-12-13T14:24:23.531955Z",
+      "starts_at": "2026-12-14T14:24:23.531955Z",
+      "ends_at": "2026-12-21T14:24:23.531955Z",
+      "l1_block": "26621915",
+      "op_block": "160786537",
+      "snapshot_at": "2026-12-13T14:24:11Z",
+      "quorum": "2000000",
+      "rules": {
+        "cap": 3,
+        "delay": "1 day",
+        "venue": "app.arrowair.com (Snapshot refuses the space since September 2026)",
+        "passes": "For beats Against, with quorum (For/Against/Abstain); otherwise the choice with the most weight, with quorum",
+        "period": "7 days",
+        "quorum": 2000000,
+        "weight": "the wallets an account had linked when the proposal was made, at its two blocks",
+        "recusal": "anyone the proposal pays, or whose company it pays, sits out",
+        "cap_rule": "No account counts for more than 1/cap of the weight counted; an account above that counts as exactly 1/cap. Over the counted ballots, sort the accounts' weights W1 >= W2 >= ... >= Wn. For k = 0 .. cap-1, with S = W(k+1) + ... + Wn (0 when k >= n), k is valid when (k = 0 or Wk*(cap-k) >= S) and (k >= n or W(k+1)*(cap-k) <= S). The first valid k wins. k = 0: nobody is capped. Otherwise c = S/(cap-k), rounded to 18 decimals, and every account counts least(its weight, c) (sa_cap_level). Scores, the total and the quorum use the capped weights. Fewer than cap accounts with weight: everything counts 0.",
+        "strategies": [
+          {
+            "name": "erc20-balance-of",
+            "address": "0x736609d310b5f925531b5ad895925cb0586f6241",
+            "network": "1"
+          },
+          {
+            "name": "erc20-balance-of",
+            "address": "0x78b3c724a2f663d11373c4a1978689271895256f",
+            "network": "10"
+          },
+          {
+            "name": "arrow-vesting",
+            "counts": "unclaimed() of escrows whose start_time has passed",
+            "factory": "0xb93427b83573c8f27a08a909045c3e809610411a",
+            "network": "10"
+          }
+        ],
+        "propose_min": 15000,
+        "quorum_counts": "every choice, Abstain too, by capped weight"
+      },
+      "cancelled_at": "2026-12-13T14:25:16.883005Z",
+      "cancelled_by": "33333333-3333-3333-3333-333333333333",
+      "cancel_reason": "security test cleanup i56428",
+      "client_key": "i56428-poc-1"
+    },
+    "weights": [
+      {
+        "address": "0x0997bcfef1aeef9772d1255f5983996c64c55fcc",
+        "user_id": null,
+        "l1": "1000",
+        "op": "1270365.91",
+        "vesting": "0"
+      },
+      {
+        "address": "0x17c65468f4493b53e4e242a9671c91bbf445c1b9",
+        "user_id": null,
+        "l1": "7400",
+        "op": "751698.095042808219",
+        "vesting": "343917.054957191781"
+      },
+      {
+        "address": "0x6c39d246a9d8eb2e02305042d5a8d7382296f71f",
+        "user_id": null,
+        "l1": "329881.807702531459",
+        "op": "300000",
+        "vesting": "0"
+      },
+      {
+        "address": "0x76ef4b28df1f590db4cd680675d734c27caa32ba",
+        "user_id": null,
+        "l1": "7620.7639972676186716",
+        "op": "666783",
+        "vesting": "0"
+      },
+      {
+        "address": "0xe71a49c31028f91454dee6f0f621fa70026f3605",
+        "user_id": "3fd32640-bfd4-41fb-924f-7bbad63f7279",
+        "l1": "2936",
+        "op": "1",
+        "vesting": "0"
+      },
+      {
+        "address": "0xf00f1b31c033fbc15aba7846ec001d55c274b798",
+        "user_id": "33333333-3333-3333-3333-333333333333",
+        "l1": "7208",
+        "op": "127879",
+        "vesting": "0"
+      }
+    ],
+    "ballots": [],
+    "affiliations": [],
+    "sat_out": [],
+    "tally": {
+      "id": "P-3",
+      "scores": [
+        "0",
+        "0",
+        "0"
+      ],
+      "total": "0",
+      "quorum": "2000000",
+      "quorum_met": false,
+      "winner": null,
+      "outcome": "withdrawn",
+      "voters": 0,
+      "cap": 3,
+      "cap_at": null,
+      "capped": [],
+      "uncapped_total": "0"
+    },
+    "db_tally_raw": "{\"id\": \"P-3\", \"cap\": 3, \"total\": 0, \"cap_at\": null, \"capped\": [], \"quorum\": 2000000, \"scores\": [0, 0, 0], \"voters\": 0, \"winner\": null, \"outcome\": \"withdrawn\", \"quorum_met\": false, \"uncapped_total\": 0}"
+  },
+  "evidence": {
+    "archived_at": "2026-12-14T01:56:31.489Z",
+    "sources": {
+      "app": "https://app.arrowair.com/#/dao/proposals/P-3",
+      "proposal": "https://supabase.arrowair.com/rest/v1/sa_proposals?id=eq.P-3",
+      "weights": "https://supabase.arrowair.com/rest/v1/sa_proposal_weights?proposal_id=eq.P-3",
+      "ballots": "https://supabase.arrowair.com/rest/v1/sa_proposal_votes?proposal_id=eq.P-3",
+      "tally": "https://supabase.arrowair.com/rest/v1/rpc/sa_proposal_tally?p_id=P-3",
+      "affiliations": "https://supabase.arrowair.com/rest/v1/sa_affiliations",
+      "wallet_links": "https://supabase.arrowair.com/rest/v1/sa_wallet_links_public",
+      "members": "https://supabase.arrowair.com/rest/v1/sa_members"
+    },
+    "names": {
+      "33333333-3333-3333-3333-333333333333": {
+        "display_name": "op audit",
+        "github": null
+      }
+    },
+    "wallets": []
+  }
+}

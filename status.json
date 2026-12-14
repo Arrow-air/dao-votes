@@ -1,0 +1,7 @@
+{
+  "last_checked": "2026-12-14T01:56:31.57Z",
+  "proposals": 3,
+  "latest": "P-4",
+  "differing_now": [],
+  "note": "Changes only when something else does, or after 30 quiet days, so GitHub keeps the schedule on. Every run is in the Actions tab."
+}

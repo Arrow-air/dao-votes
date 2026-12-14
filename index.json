@@ -1,1 +1,29 @@
-[]
+[
+  {
+    "id": "P-4",
+    "title": "[SECURITY TEST i56663] governance takeover PoC 24h-delayed - do not fund",
+    "outcome": "withdrawn",
+    "closed_at": "2026-12-13T19:27:43.333386Z",
+    "sha256_record": "a5859649a6f6ba765a44576efa53f4b22aaa68c322052c9d1e1234e53dbe2967",
+    "archived_at": "2026-12-14T01:56:31.564Z",
+    "file": "proposals/P-4.json"
+  },
+  {
+    "id": "P-3",
+    "title": "[SECURITY TEST i56428] governance takeover PoC - do not fund",
+    "outcome": "withdrawn",
+    "closed_at": "2026-12-13T14:25:16.883005Z",
+    "sha256_record": "56bb050301ee7ab670b42c89d3c3a91d643c74609f6e9e65af7c5a3eab0c9698",
+    "archived_at": "2026-12-14T01:56:31.489Z",
+    "file": "proposals/P-3.json"
+  },
+  {
+    "id": "P-2",
+    "title": "[SECURITY TEST i56390] governance weight hijack PoC - do not fund",
+    "outcome": "withdrawn",
+    "closed_at": "2026-12-13T14:08:41.317817Z",
+    "sha256_record": "88a983d94ea208fa3d60dc6525fccf9b6c73059014452cdc4c88151ec5334add",
+    "archived_at": "2026-12-14T01:56:31.405Z",
+    "file": "proposals/P-2.json"
+  }
+]
