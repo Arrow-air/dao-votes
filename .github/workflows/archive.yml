@@ -4,8 +4,10 @@ name: Archive closed votes
 # proposals/, check every archived one against the database, and commit what changed.
 # Repository variables (Settings > Secrets and variables > Actions > Variables):
 #   SUPABASE_URL       https://supabase.arrowair.com
-#   SUPABASE_ANON_KEY  the app's public anon key (it ships in the app's bundle; not a secret)
 #   APP_URL            optional, https://app.arrowair.com
+#   SUPABASE_ANON_KEY  leave unset: each run reads the app's current public key from APP_URL's bundle,
+#                      so the archive keeps working when the keys are rotated. A key set here is used
+#                      instead, and stops working at the next rotation.
 
 on:
   schedule:
