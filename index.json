@@ -1,5 +1,14 @@
 [
   {
+    "id": "P-1",
+    "title": "AIP-009 West Africa Node: Pan Robotics x UNILAG AI UniPod pilot (designate the node, fund 37,576 USDC)",
+    "outcome": "no quorum",
+    "closed_at": "2026-12-16T01:49:30.769927Z",
+    "sha256_record": "eb6b6d75495df016ca81e795e6a250b4783cbf5679491aba449ca15fa2457f3a",
+    "archived_at": "2026-12-17T03:22:13.604Z",
+    "file": "proposals/P-1.json"
+  },
+  {
     "id": "P-4",
     "title": "[SECURITY TEST i56663] governance takeover PoC 24h-delayed - do not fund",
     "outcome": "withdrawn",

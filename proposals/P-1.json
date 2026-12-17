@@ -1,0 +1,137 @@
+{
+  "sha256_record": "eb6b6d75495df016ca81e795e6a250b4783cbf5679491aba449ca15fa2457f3a",
+  "record": {
+    "schema": 1,
+    "proposal": {
+      "id": "P-1",
+      "title": "AIP-009 West Africa Node: Pan Robotics x UNILAG AI UniPod pilot (designate the node, fund 37,576 USDC)",
+      "body": "This proposal asks the DAO to designate Pan Robotics Technology Nigeria Ltd (RC 1803628) as Arrow's first AIP-009 manufacturer node, operating from the UNILAG AI UniPod in Lagos, and to fund a six-month pilot in which a Lagos team and trained UNILAG students build the first Quiver on the African continent. The DAO funds the parts for that first build, with remote engineering support from the Quiver team. Funds release in milestone-gated tranches to a project multisig, and nothing is bought until the MoU draft is received and the insurance and NCAA gates are met.\n\nTotal treasury request: $37,576 USDC. No $ARROW is requested.\n\nWhere the node stands (8 December 2026)\nUniPod: the Director accepted our answers to the university's questionnaire. UNILAG legal is drafting the MoU and confirmed on 14 November it will finish soon. The pilot terms are six months, building only Quiver.\nLicensing: we are dealing with the NCAA directly. The NCAA acknowledged our ROC application in writing on 13 November, and our team attended the NCAA exploratory meeting on 19 November. The NCAA reviewed our PASI form, which opens the five-phase ROC process, and asked for three things: a named Quality and Safety Manager, a start-up date that allows for its average 180-day ROC processing time, and a plan for aircraft serial numbers. The revised PASI covers all three and was signed on 7 December. Serial numbers are assigned by the node at assembly, recorded on a fixed data plate and in the build log, and reported to the NCAA. Ground work and bench testing can start at once; flights wait for NCAA approval, which lines up with month 5 of the roadmap.\nInsurance: AXA Mansard sent a proposal on 12 November and, on 25 November, the document list for each recommended policy. We are compiling those documents for formal quotes covering import, assembly, stock and sales, plus flying limited to test flights, demonstrations and commissioning.\nEngineering: Lead engineer Norbert Frank Mba has costed the build from live supplier quotes and is upgrading the Longshot pack to 7 Ah cells for longer flight time. Lithium cells ship as dangerous goods, so we are qualifying a freight forwarder that can fly them to Lagos with a licensed Nigerian customs agent and insured delivery. We have also run a mission simulation of Quiver on Nigerian cargo routes, calibrated on Arrow's ranch flight logs.\nTeam: Norbert Frank Mba (lead engineer and head of maintenance), Sam Afolabi (operations, quality and safety), Ayomide Abiodun (business development), Davies Ogunsina (technical advisor).\nStudents: the build is split into sub-modules for six student teams (M1 to M6). The safety and orientation course that UniPod requires before anyone handles hardware is live.\nEntity: the company's CAC records are fully updated and the Stanbic IBTC corporate account is being processed. That account receives no DAO funds directly. All DAO funds go to the project multisig.\nDemand: a licensed Lagos drone services company is evaluating Quiver as an alternative to its DJI Matrice fleet, and our fleet supply and service proposal is with them. A Kano delivery company has sent a written mission requirements brief for a 3 to 5 kg medical and NGO cargo pilot. A quarry survey operator wants Quiver for LiDAR and photogrammetry stockpile mapping. Rail Logistics and Goridar have sent written requirement briefs, and further operators are in early talks.\n\nBudget\nA. Node setup: $8,500\nB. First build parts: $7,660\nC. Operations, six months: $18,000\nSubtotal: $34,160\nContingency (10%): $3,416\nTotal: $37,576\n\nA. Node setup: $8,500\n\nInsurance (public, product and employer's liability, assembly all risks): $1,500. Estimate, AXA quotes pending.\nNCAA ROC, RPAS registration, import and flight permits: $2,500. ROC fee ₦800,000 confirmed by NCAA, plus filing, inspection and registration costs.\nEntity, legal and MoU review: $1,000. CAC regularisation invoiced at ₦950,000 (about $683); balance for MoU review.\nFacility running-cost contribution to UniPod: $2,000. Under negotiation in the MoU.\nStudent safety training, teardown, rebuild and integration bounties: $1,500. $5/hr floor.\n\nB. First build parts: $7,660\n\nQuiver parts, fully equipped (base kit plus battery, charger, transmitter, lidar, forward radar, case): $6,355. Quiver Dev Kit cost report, actual receipts at 10-unit batch pricing.\nImport duty and clearing (15%): $953. Estimate.\nFreight and local courier: $350. Cost report freight share plus Lagos courier.\n\nSingle-unit buying costs more than batch pricing: PCB minimum order quantities and one-off CNC airframe quotes put the current single-build estimate at about $7,156 before the PCB order is spread across future units, and battery cells need dangerous-goods air freight. Any overrun on B is met from the contingency first and reported in the monthly post. Wherever the Quiver team confirms parts are equivalent, we will source parts locally, starting with laser-cut aluminium in Lagos. Any savings go back into the contingency.\n\nC. Operations: $18,000\n\nThe Lagos core team (lead engineer, operations lead, BD) costs $3,000 a month combined for six months.\n\nTranches\nTranche 1: $8,500 (A). Released when this vote passes and the UniPod MoU draft is received.\nTranche 2: $7,660 (B). Released when insurance is confirmed and the NCAA process has started.\nTranche 3: $3,000 a month (C). Released monthly from the Tranche 1 release, against each monthly progress report.\nContingency: up to $3,416. Released on documented need, reported in the next monthly post.\n\nIf the MoU draft is not released within 90 days of this vote closing, the authorization lapses and no funds move. Unspent funds return to the treasury at pilot close.\n\nRoadmap\nMonth 1, gates: MoU signed, ROC process under way, insurance bound, first student cohort through the safety course.\nMonth 2, procurement: parts ordered, battery cells shipped through a dangerous-goods forwarder, local aluminium supplier qualified, sub-module work instructions drafted.\nMonths 3 to 4, build: first Quiver assembled at UniPod from sub-modules by teams M1 to M6, serial number assigned and reported to the NCAA, bench and ground tests passed, build log published.\nMonth 5, validation: test flights at UniPod within NCAA approval, heat, humidity and dust data recorded.\nMonth 6, review: joint review with UniPod published on the forum, at least one signed operator letter of intent or pre-order, and a next-phase proposal filed before pilot close.\n\nThe first aircraft is the node's test and demonstration airframe. It is not sold during the pilot. What happens to it afterwards is set at the month-six review. If NCAA approval for flight has not arrived by month 5, validation flights move to the first month it does, and the other milestones carry on.\n\nAIP-009 terms\nPan Robotics is designated an AIP-009 manufacturer node for West Africa, operating from the UNILAG AI UniPod.\nThe protocol fees are 5% on hardware sales and 5% on service engagements, settled per AIP-009. A pilot-period waiver is requested for the first 12 months, with bonding thereafter.\nAll Quiver work follows Arrow build documentation and quality standards. Build logs, process documentation, public system and payload developments, and tropical-climate data go back to the DAO.\nUnits are branded as an authorised Quiver manufacturer for West Africa, with no misrepresentation.\n\nAccountability\nA monthly progress post in the forum thread, with receipts and build logs.\nA multisig transaction report for every release.\nA joint review with UniPod at month six, shared before any next phase.\nIf it passes\n\nPan Robotics Technology Nigeria Ltd is designated an AIP-009 manufacturer node for West Africa, and up to 37,576 USDC moves from the Arrow treasury to a project multisig, released in the tranches and under the conditions above. No $ARROW transfer is requested.\n\nPan Robotics is the payee, so its accounts sit out this vote. Full discussion, history and supporting documents are in the forum thread linked to this proposal.",
+      "kind": "funding",
+      "choices": [
+        "For",
+        "Against",
+        "Abstain"
+      ],
+      "author_id": "364f8954-301e-4b24-ac7f-b4cf3fee99e0",
+      "discussion": "https://dao.arrowair.com/t/west-africa-manufacturing-node-update-from-lagos-aip-009-proposal/160",
+      "payees": [],
+      "payee_orgs": [
+        "Pan Robotics"
+      ],
+      "created_at": "2026-12-08T01:49:30.769927Z",
+      "starts_at": "2026-12-09T01:49:30.769927Z",
+      "ends_at": "2026-12-16T01:49:30.769927Z",
+      "l1_block": "26582331",
+      "op_block": "160547893",
+      "snapshot_at": "2026-12-08T01:49:23Z",
+      "quorum": "2000000",
+      "rules": {
+        "cap": 3,
+        "delay": "1 day",
+        "venue": "app.arrowair.com (Snapshot refuses the space since September 2026)",
+        "passes": "For beats Against, with quorum (For/Against/Abstain); otherwise the choice with the most weight, with quorum",
+        "period": "7 days",
+        "quorum": 2000000,
+        "weight": "the wallets an account had linked when the proposal was made, at its two blocks",
+        "recusal": "anyone the proposal pays, or whose company it pays, sits out",
+        "cap_rule": "No account counts for more than 1/cap of the weight counted; an account above that counts as exactly 1/cap. Over the counted ballots, sort the accounts' weights W1 >= W2 >= ... >= Wn. For k = 0 .. cap-1, with S = W(k+1) + ... + Wn (0 when k >= n), k is valid when (k = 0 or Wk*(cap-k) >= S) and (k >= n or W(k+1)*(cap-k) <= S). The first valid k wins. k = 0: nobody is capped. Otherwise c = S/(cap-k), rounded to 18 decimals, and every account counts least(its weight, c) (sa_cap_level). Scores, the total and the quorum use the capped weights. Fewer than cap accounts with weight: everything counts 0.",
+        "strategies": [
+          {
+            "name": "erc20-balance-of",
+            "address": "0x736609d310b5f925531b5ad895925cb0586f6241",
+            "network": "1"
+          },
+          {
+            "name": "erc20-balance-of",
+            "address": "0x78b3c724a2f663d11373c4a1978689271895256f",
+            "network": "10"
+          },
+          {
+            "name": "arrow-vesting",
+            "counts": "unclaimed() of escrows whose start_time has passed",
+            "factory": "0xb93427b83573c8f27a08a909045c3e809610411a",
+            "network": "10"
+          }
+        ],
+        "propose_min": 15000,
+        "quorum_counts": "every choice, Abstain too, by capped weight"
+      },
+      "cancelled_at": null,
+      "cancelled_by": null,
+      "cancel_reason": null,
+      "client_key": "p-1796693025239-32z0za"
+    },
+    "weights": [
+      {
+        "address": "0x17c65468f4493b53e4e242a9671c91bbf445c1b9",
+        "user_id": "04cb9c02-2a46-4e98-b532-6fd8c147f3c1",
+        "l1": "6400",
+        "op": "751698.095042808219",
+        "vesting": "339829.023053652968"
+      },
+      {
+        "address": "0x6c39d246a9d8eb2e02305042d5a8d7382296f71f",
+        "user_id": "364f8954-301e-4b24-ac7f-b4cf3fee99e0",
+        "l1": "324934.807702531459",
+        "op": "300000",
+        "vesting": "0"
+      },
+      {
+        "address": "0x76ef4b28df1f590db4cd680675d734c27caa32ba",
+        "user_id": "11111111-1111-1111-1111-111111111111",
+        "l1": "7412.7639972676186716",
+        "op": "666783",
+        "vesting": "0"
+      },
+      {
+        "address": "0xf00f1b31c033fbc15aba7846ec001d55c274b798",
+        "user_id": "ff3f3183-0d52-4df0-9a50-a31f4b6d1a12",
+        "l1": "7000",
+        "op": "127879",
+        "vesting": "0"
+      }
+    ],
+    "ballots": [],
+    "affiliations": [],
+    "sat_out": [],
+    "tally": {
+      "id": "P-1",
+      "scores": [
+        "0",
+        "0",
+        "0"
+      ],
+      "total": "0",
+      "quorum": "2000000",
+      "quorum_met": false,
+      "winner": null,
+      "outcome": "no quorum",
+      "voters": 0,
+      "cap": 3,
+      "cap_at": null,
+      "capped": [],
+      "uncapped_total": "0"
+    },
+    "db_tally_raw": "{\"id\": \"P-1\", \"cap\": 3, \"total\": 0, \"cap_at\": null, \"capped\": [], \"quorum\": 2000000, \"scores\": [0, 0, 0], \"voters\": 0, \"winner\": null, \"outcome\": \"no quorum\", \"quorum_met\": false, \"uncapped_total\": 0}"
+  },
+  "evidence": {
+    "archived_at": "2026-12-17T03:22:13.604Z",
+    "sources": {
+      "app": "https://app.arrowair.com/#/dao/proposals/P-1",
+      "proposal": "https://supabase.arrowair.com/rest/v1/sa_proposals?id=eq.P-1",
+      "weights": "https://supabase.arrowair.com/rest/v1/sa_proposal_weights?proposal_id=eq.P-1",
+      "ballots": "https://supabase.arrowair.com/rest/v1/sa_proposal_votes?proposal_id=eq.P-1",
+      "tally": "https://supabase.arrowair.com/rest/v1/rpc/sa_proposal_tally?p_id=P-1",
+      "affiliations": "https://supabase.arrowair.com/rest/v1/sa_affiliations",
+      "wallet_links": "https://supabase.arrowair.com/rest/v1/sa_wallet_links_public",
+      "members": "https://supabase.arrowair.com/rest/v1/sa_members"
+    },
+    "names": {
+      "364f8954-301e-4b24-ac7f-b4cf3fee99e0": {
+        "display_name": "Alexander Dada",
+        "github": "alexdada555"
+      }
+    },
+    "wallets": []
+  }
+}
