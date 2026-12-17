@@ -11,7 +11,8 @@ name: Archive closed votes
 
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    # Off the quarter-hours: GitHub delays and drops scheduled runs most at the top of the hour.
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
 
 permissions:
